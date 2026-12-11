@@ -1,0 +1,49 @@
+@{ ViewData["Title"] = "Home"; }
+<section class="hero">
+  <div class="container"><div class="row align-items-center">
+    <div class="col-lg-7">
+      <h1 class="display-4 fw-bold">Caring for your pets, <br />every step of the way.</h1>
+      <p class="lead mt-3">Book appointments, keep medical and vaccination records in one place, and help lost pets find their way home.</p>
+      <a class="btn btn-warning btn-lg me-2 mt-2" asp-controller="Account" asp-action="Register">Get Started</a>
+      <a class="btn btn-outline-light btn-lg mt-2" asp-controller="Home" asp-action="Services">Our Services</a>
+    </div>
+    <div class="col-lg-5 text-center d-none d-lg-block"><div class="big-emoji">🐕 🐈</div></div>
+  </div></div>
+</section>
+
+<section class="section"><div class="container">
+  <div class="d-flex justify-content-between align-items-end mb-4"><div><h2 class="fw-bold mb-0">Our Services</h2><p class="text-muted mb-0">Complete veterinary care under one roof</p></div>
+    <a class="btn btn-outline-pc" asp-controller="Home" asp-action="Services">View all</a></div>
+  <div class="row g-4">
+  @foreach (var s in SampleData.Services.Take(3))
+  {
+    <div class="col-md-4"><div class="card card-soft card-hover h-100 p-3"><div class="icon-circle mb-3"><i class="bi @s.Icon"></i></div><h5>@s.Name</h5><p class="text-muted">@s.Description</p></div></div>
+  }
+  </div>
+</div></section>
+
+<section class="section bg-white"><div class="container">
+  <div class="d-flex justify-content-between align-items-end mb-4"><div><h2 class="fw-bold mb-0">Meet the Team</h2><p class="text-muted mb-0">Experienced, caring professionals</p></div>
+    <a class="btn btn-outline-pc" asp-controller="Home" asp-action="Team">Full team</a></div>
+  <div class="row g-4">
+  @foreach (var s in SampleData.StaffList.Where(x => x.Profession == "Veterinarian" && x.StaffId != 5))
+  {
+    <div class="col-md-4"><div class="card card-soft text-center p-4"><div class="avatar mb-3">🩺</div><h5 class="mb-0">@s.Name</h5><div class="text-pc">@s.Profession</div><small class="text-muted">@string.Join(", ", s.Specializations)</small></div></div>
+  }
+    <div class="col-md-4"><div class="card card-soft text-center p-4 h-100 justify-content-center"><div class="avatar mb-3">🩺</div><h5>+ more specialists</h5><a asp-controller="Home" asp-action="Team">See everyone</a></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="d-flex justify-content-between align-items-end mb-4"><div><h2 class="fw-bold mb-0">Lost &amp; Found</h2><p class="text-muted mb-0">Latest reports from our community</p></div>
+    <a class="btn btn-outline-pc" asp-controller="Home" asp-action="LostFound">Browse reports</a></div>
+  <div class="row g-4">
+  @foreach (var r in SampleData.Reports.Where(x => x.Status != "Closed").OrderByDescending(x => x.ReportDate).Take(3))
+  {
+    <div class="col-md-4"><div class="card card-soft h-100 p-3">
+      <div class="d-flex justify-content-between"><span class="badge @Ui.Badge(r.ReportType)">@r.ReportType</span><small class="text-muted">@Ui.Fmt(r.ReportDate)</small></div>
+      <h5 class="mt-2">@r.Species @(r.ReportType == "Lost" ? "- " + r.PetName : "")</h5><p class="text-muted small mb-2">@r.Description</p>
+      <small><i class="bi bi-geo-alt text-pc"></i> @SampleData.LocationById(r.LocationId).Name</small></div></div>
+  }
+  </div>
+</div></section>

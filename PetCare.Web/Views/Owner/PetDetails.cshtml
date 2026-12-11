@@ -1,0 +1,18 @@
+@model int
+@{ var p = SampleData.PetById(Model); ViewData["Title"] = p.Name + " - Pet Details";
+   var records = SampleData.Records.Where(r => r.PetId == p.PetId).OrderByDescending(r => r.RecordDate).ToList(); }
+<a asp-action="MyPets" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to My Pets</a>
+<div class="row g-4 mt-1">
+  <div class="col-lg-4"><div class="card card-soft p-4 text-center"><div style="font-size:6rem">@p.Emoji</div><h3>@p.Name</h3><span class="badge text-bg-light border">@p.Species</span>
+    <div class="d-grid gap-2 mt-3"><a class="btn btn-pc" asp-action="BookAppointment">Book Appointment</a><a class="btn btn-outline-pc" asp-action="MedicalHistory" asp-route-id="@p.PetId">Medical History</a><a class="btn btn-outline-pc" asp-action="Vaccinations" asp-route-id="@p.PetId">Vaccination Records</a></div></div></div>
+  <div class="col-lg-8">
+    <div class="card card-soft p-4 mb-3"><h5>Profile</h5><div class="row">
+      <div class="col-sm-6 mb-2"><small class="text-muted d-block">Name</small>@p.Name</div><div class="col-sm-6 mb-2"><small class="text-muted d-block">Species</small>@p.Species</div>
+      <div class="col-sm-6 mb-2"><small class="text-muted d-block">Breed</small>@p.Breed</div><div class="col-sm-6 mb-2"><small class="text-muted d-block">Birth date</small>@p.BirthDate.ToString("dd MMM yyyy")</div>
+      <div class="col-sm-6"><small class="text-muted d-block">Age</small>@p.Age</div><div class="col-sm-6"><small class="text-muted d-block">Owner</small>@SampleData.OwnerName(p.OwnerId)</div></div></div>
+    <div class="card card-soft p-4"><div class="d-flex justify-content-between"><h5>Photos</h5><button class="btn btn-sm btn-outline-pc" data-demo-click="Photo uploaded (demo)"><i class="bi bi-upload"></i> Upload photo</button></div>
+      <div class="row g-3 mt-1">
+      @if (!p.Photos.Any()){<p class="text-muted mb-0">No photos uploaded yet.</p>}
+      @foreach (var ph in p.Photos){<div class="col-4"><div class="photo-tile">@p.Emoji</div><small class="text-muted">@ph</small></div>}</div></div>
+  </div>
+</div>

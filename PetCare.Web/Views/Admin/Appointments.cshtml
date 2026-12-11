@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Appointment Oversight"; }
+<h3 class="page-title">Appointment Oversight</h3><p class="text-muted">Monitor all regular and emergency appointments</p>
+<div class="row g-2 mb-3"><div class="col-md-4"><input class="form-control" placeholder="Search..." data-filter="#admAppt" /></div>
+ <div class="col-md-3"><select class="form-select" data-filter-col="#admAppt@5"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Checked-in</option><option>Completed</option><option>Cancelled</option></select></div>
+ <div class="col-md-3"><select class="form-select" data-filter-col="#admAppt@4"><option value="">All types</option><option>Regular</option><option>Emergency</option></select></div></div>
+<div class="table-card"><table class="table align-middle" id="admAppt"><thead><tr><th>#</th><th>Date &amp; time</th><th>Pet / Owner</th><th>Veterinarian</th><th>Type</th><th>Status</th></tr></thead><tbody>
+@foreach (var a in SampleData.Appointments.OrderByDescending(a => a.DateTime)){<tr><td>@a.AppointmentId</td><td>@Ui.FmtT(a.DateTime)</td><td>@SampleData.PetById(a.PetId).Name <small class="text-muted">/ @SampleData.OwnerName(a.OwnerId)</small></td><td>@SampleData.StaffName(a.StaffId)</td><td>@a.Type</td><td><span class="badge @Ui.Badge(a.Status)">@a.Status</span></td></tr>}</tbody></table></div>

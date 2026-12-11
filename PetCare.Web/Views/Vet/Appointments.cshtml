@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "My Appointments"; var list = SampleData.Appointments.Where(a => a.StaffId == SampleData.CurrentVetStaffId).OrderBy(a => a.DateTime).ToList(); }
+<h3 class="page-title">My Appointments</h3><p class="text-muted">Appointments assigned to you</p>
+<div class="row g-2 mb-3"><div class="col-md-5"><input class="form-control" placeholder="Search pet or owner..." data-filter="#vetAppt" /></div>
+  <div class="col-md-3"><select class="form-select" data-filter-col="#vetAppt@6"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Checked-in</option><option>Completed</option><option>Cancelled</option></select></div></div>
+<div class="table-card"><table class="table align-middle table-hover" id="vetAppt"><thead><tr><th>Date &amp; time</th><th>Pet</th><th>Species</th><th>Owner</th><th>Phone</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var a in list){ var p = SampleData.PetById(a.PetId); var o = SampleData.User(a.OwnerId);
+<tr><td>@Ui.FmtT(a.DateTime)</td><td>@p.Emoji @p.Name</td><td>@p.Species</td><td>@o.FullName</td><td>@o.Phones.First()</td><td>@a.Type</td><td><span class="badge @Ui.Badge(a.Status)">@a.Status</span></td>
+<td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-pc" asp-action="PetProfile" asp-route-id="@a.PetId">Pet profile</a> <a class="btn btn-sm btn-pc" asp-action="RecordManagement">Record</a></td></tr>}
+</tbody></table></div>

@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Research Publications"; }
+<div class="page-banner"><div class="container"><h1 class="fw-bold">Research Publications</h1><p class="mb-0">The clinic's scientific contributions to veterinary medicine.</p></div></div>
+<section class="section"><div class="container">
+@foreach (var p in SampleData.Publications.OrderByDescending(x => x.Year))
+{
+  <div class="card card-soft p-4 mb-3"><div class="d-flex justify-content-between flex-wrap"><h5 class="text-pc mb-1">@p.Title</h5><span class="badge text-bg-light border align-self-start">@p.Year</span></div>
+    <div class="small text-muted mb-2"><i class="bi bi-people"></i> @p.Authors &nbsp;•&nbsp; <i class="bi bi-journal"></i> <em>@p.Journal</em></div><p class="mb-0">@p.Summary</p></div>
+}
+</div></section>

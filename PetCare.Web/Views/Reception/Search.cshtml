@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Owners & Pets Search"; var owners = SampleData.Users.Where(u => u.Role == "PetOwner").ToList(); }
+<h3 class="page-title">Owners &amp; Pets Search</h3><p class="text-muted">Find registered owners and their pets (basic information only)</p>
+<div class="input-group input-group-lg mb-4"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" placeholder="Search by owner name, phone, email, pet name, species or breed..." data-filter="#ownerList" /></div>
+<div class="row g-3" id="ownerList">
+@foreach (var o in owners){ var pets = SampleData.Pets.Where(p => p.OwnerId == o.UserId).ToList();
+ <div class="col-lg-6 filter-item"><div class="card card-soft p-3"><div class="d-flex justify-content-between"><div><h5 class="mb-0">@o.FullName</h5><small class="text-muted">@o.Email • @string.Join(" / ", o.Phones)</small></div><span class="badge text-bg-light border align-self-start">ID #@o.UserId</span></div><hr class="my-2" />
+  @foreach (var p in pets){<div class="d-flex align-items-center gap-2 py-1"><span class="fs-4">@p.Emoji</span><div class="flex-grow-1"><strong>@p.Name</strong> <small class="text-muted">@p.Species • @p.Breed • @p.Age</small></div><a class="btn btn-sm btn-outline-pc" asp-action="Appointments">Book</a></div>}</div></div>}
+</div>

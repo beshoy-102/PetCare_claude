@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Staff Availability"; var days = new[] { "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" };
+   var vets = SampleData.StaffList.Where(s => s.Profession == "Veterinarian").ToList(); }
+<h3 class="page-title">Staff Availability</h3><p class="text-muted">Veterinarian schedules and available appointment times</p>
+<div class="table-card"><table class="table align-middle text-center"><thead><tr><th class="text-start">Veterinarian</th>@foreach (var d in days){<th>@d.Substring(0, 3)</th>}</tr></thead><tbody>
+@foreach (var v in vets){<tr><td class="text-start"><strong>@v.Name</strong><div class="small text-muted">@string.Join(", ", v.Specializations)</div>@if (!SampleData.User(v.UserId).Active){<span class="badge text-bg-danger">Inactive</span>}</td>
+ @foreach (var d in days){ var x = v.Schedule.FirstOrDefault(z => z.Day == d); <td>@if (x != null){<span class="badge text-bg-success">@x.Start-@x.End</span>}else{<span class="text-muted">-</span>}</td>}</tr>}</tbody></table></div>
+<div class="alert alert-info mt-3 small"><i class="bi bi-info-circle"></i> Today is <strong>@DateTime.Today.DayOfWeek</strong>. Vets working today: @string.Join(", ", vets.Where(v => v.Schedule.Any(z => z.Day == DateTime.Today.DayOfWeek.ToString())).Select(v => v.Name))</div>

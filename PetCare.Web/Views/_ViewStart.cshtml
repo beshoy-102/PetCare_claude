@@ -1,0 +1,4 @@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    Layout = (c == "Home" || c == "Account") ? "_PublicLayout" : "_DashLayout";
+}

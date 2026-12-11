@@ -1,0 +1,27 @@
+@{ ViewData["Title"] = "Lost & Found"; }
+<div class="page-banner"><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div><h1 class="fw-bold">Lost &amp; Found Pets</h1><p class="mb-0">Help reunite pets with their families.</p></div>
+  <a class="btn btn-warning btn-lg" asp-controller="Account" asp-action="Login"><i class="bi bi-plus-circle"></i> Login to report a pet</a></div></div>
+<section class="section"><div class="container">
+  <div class="row g-2 mb-4">
+    <div class="col-md-6"><input class="form-control" placeholder="Search by species, description or location..." data-filter="#lfList" /></div>
+  </div>
+  <div class="row g-4" id="lfList">
+  @foreach (var r in SampleData.Reports.OrderByDescending(x => x.ReportDate))
+  {
+    var loc = SampleData.LocationById(r.LocationId);
+    <div class="col-md-6 col-lg-4 filter-item"><div class="card card-soft h-100 p-3">
+      <div class="d-flex justify-content-between"><span class="badge @Ui.Badge(r.ReportType)">@r.ReportType</span><span class="badge @Ui.Badge(r.Status)">@r.Status</span></div>
+      <div class="photo-tile my-3">@(r.Species == "Dog" ? "🐕" : r.Species == "Cat" ? "🐈" : r.Species == "Bird" ? "🦜" : "🐇")</div>
+      <h6>@r.Species @(r.ReportType == "Lost" ? "- " + r.PetName : "")</h6><p class="small text-muted">@r.Description</p>
+      <div class="small"><i class="bi bi-geo-alt text-pc"></i> @loc.Name <br /><i class="bi bi-calendar"></i> @Ui.Fmt(r.ReportDate)</div>
+      <button class="btn btn-sm btn-outline-pc mt-3" data-bs-toggle="modal" data-bs-target="#rep@(r.ReportId)">View details</button></div></div>
+    <div class="modal fade" id="rep@(r.ReportId)" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Report #@r.ReportId - @r.ReportType @r.Species</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body"><p>@r.Description</p><ul class="list-unstyled small mb-0">
+        <li><strong>Location:</strong> @loc.Name (@loc.LocationType)</li><li><strong>Address:</strong> @loc.Address</li><li><strong>Date:</strong> @Ui.Fmt(r.ReportDate)</li><li><strong>Status:</strong> @r.Status</li></ul>
+        <div class="alert alert-info mt-3 mb-0 small">To contact the reporter or submit a report, please <a asp-controller="Account" asp-action="Login">login</a>.</div></div>
+    </div></div></div>
+  }
+  </div>
+</div></section>

@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "My Appointments"; var list = SampleData.Appointments.Where(a => a.OwnerId == SampleData.CurrentOwnerId).OrderByDescending(a => a.DateTime).ToList(); }
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h3 class="page-title">My Appointments</h3><p class="text-muted mb-0">Upcoming and past visits</p></div><a class="btn btn-pc" asp-action="BookAppointment"><i class="bi bi-plus-lg"></i> New Appointment</a></div>
+<div class="table-card"><table class="table align-middle table-hover"><thead><tr><th>Date &amp; time</th><th>Pet</th><th>Veterinarian</th><th>Type</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var a in list)
+{
+  var upcoming = a.DateTime >= DateTime.Now && (a.Status == "Pending" || a.Status == "Confirmed");
+  <tr><td>@Ui.FmtT(a.DateTime)</td><td>@SampleData.PetById(a.PetId).Name</td><td>@SampleData.StaffName(a.StaffId)</td><td><span class="badge @(a.Type == "Emergency" ? "text-bg-danger" : "text-bg-secondary")">@a.Type</span></td><td>@a.Reason</td><td><span class="badge @Ui.Badge(a.Status)">@a.Status</span></td>
+    <td class="text-end text-nowrap">@if (upcoming){<button class="btn btn-sm btn-outline-secondary" data-demo-click="Reschedule dialog (demo)">Reschedule</button> <button class="btn btn-sm btn-outline-danger" data-demo-click="Appointment cancelled (demo)">Cancel</button>}</td></tr>
+}</tbody></table></div>

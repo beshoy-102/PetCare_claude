@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "My Profile"; var u = SampleData.User(SampleData.CurrentOwnerId); }
+<h3 class="page-title">My Profile</h3><p class="text-muted">View and update your personal information.</p>
+<div class="row g-4"><div class="col-lg-4"><div class="card card-soft p-4 text-center"><div class="avatar mb-3" style="width:100px;height:100px;font-size:3rem">👤</div><h5 class="mb-0">@u.FullName</h5><div class="text-muted">@u.Email</div><span class="badge text-bg-success mt-2">Pet Owner</span></div></div>
+<div class="col-lg-8"><div class="card card-soft p-4"><form data-demo="Profile updated (demo)"><div class="row g-3">
+  <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" value="@u.FirstName" /></div>
+  <div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" value="@u.LastName" /></div>
+  <div class="col-12"><label class="form-label">Email</label><input class="form-control" value="@u.Email" /></div>
+  <div class="col-12"><label class="form-label">Phone numbers</label>@foreach (var ph in u.Phones){<div class="input-group mb-2"><input class="form-control" value="@ph" /><button type="button" class="btn btn-outline-danger" data-demo-click="Phone removed (demo)"><i class="bi bi-trash"></i></button></div>}
+    <button type="button" class="btn btn-sm btn-outline-pc" data-demo-click="Phone field added (demo)"><i class="bi bi-plus"></i> Add phone</button></div></div>
+  <button class="btn btn-pc mt-3">Edit / Save Profile</button></form></div></div></div>

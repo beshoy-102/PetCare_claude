@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Staff Specializations"; }
+<h3 class="page-title">Staff Specializations</h3><p class="text-muted">View, add, update or remove specializations per staff member</p>
+<div class="row g-4"><div class="col-lg-4"><div class="card card-soft p-4"><h5>Add specialization</h5><form data-demo="Specialization added (demo)"><div class="mb-3"><label class="form-label">Staff member</label><select class="form-select">@foreach (var s in SampleData.StaffList){<option>@s.Name</option>}</select></div>
+ <div class="mb-3"><label class="form-label">Specialization</label><input class="form-control" placeholder="e.g. Cardiology" /></div><button class="btn btn-pc">Add</button></form></div></div>
+<div class="col-lg-8"><div class="table-card"><table class="table align-middle"><thead><tr><th>Staff</th><th>Profession</th><th>Specialization</th><th></th></tr></thead><tbody>
+@foreach (var s in SampleData.StaffList){ foreach (var sp in s.Specializations){<tr><td>@s.Name</td><td>@s.Profession</td><td><span class="badge text-bg-light border">@sp</span></td>
+ <td class="text-end"><button class="btn btn-sm btn-outline-secondary" data-demo-click="Edit specialization (demo)">Edit</button> <button class="btn btn-sm btn-outline-danger" data-demo-click="Specialization removed (demo)" data-remove-row><i class="bi bi-trash"></i></button></td></tr>}}</tbody></table></div></div></div>

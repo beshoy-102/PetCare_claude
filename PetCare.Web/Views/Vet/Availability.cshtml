@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Medicine & Vaccine Availability"; }
+<h3 class="page-title">Medicine &amp; Vaccine Availability</h3><p class="text-muted">Read-only view of current stock</p>
+<input class="form-control w-50 mb-3" placeholder="Search medicines and vaccines..." data-filter="#avail" />
+<div class="table-card"><table class="table align-middle" id="avail"><thead><tr><th>Item</th><th>Type</th><th>Description</th><th>Quantity</th><th>Availability</th></tr></thead><tbody>
+@foreach (var m in SampleData.Medications){var st = m.ExpiryDate < DateTime.Today ? "Expired" : m.Quantity <= SampleData.LowStockLimit ? "Low" : "Available";<tr><td class="fw-semibold">@m.Name</td><td>Medication</td><td>@m.Description</td><td>@m.Quantity</td><td><span class="badge @Ui.Badge(st)">@(st == "Low" ? "Low stock" : st)</span></td></tr>}
+@foreach (var v in SampleData.Vaccines){var st = v.Quantity <= SampleData.LowStockLimit ? "Low" : "Available";<tr><td class="fw-semibold">@v.Name</td><td>Vaccine</td><td>@v.Description</td><td>@v.Quantity</td><td><span class="badge @Ui.Badge(st)">@(st == "Low" ? "Low stock" : st)</span></td></tr>}
+</tbody></table></div>

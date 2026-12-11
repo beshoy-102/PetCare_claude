@@ -1,0 +1,24 @@
+@{ ViewData["Title"] = "Clinic Catalog"; }
+<div class="page-banner"><div class="container"><h1 class="fw-bold">Clinic Catalog</h1><p class="mb-0">Medications and vaccines available at our clinic.</p></div></div>
+<section class="section"><div class="container">
+  <ul class="nav nav-pills mb-4">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabMeds"><i class="bi bi-capsule"></i> Medications</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabVacc"><i class="bi bi-shield-plus"></i> Vaccines</button></li>
+  </ul>
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="tabMeds"><div class="row g-3">
+    @foreach (var m in SampleData.Medications.Where(x => x.ExpiryDate >= DateTime.Today))
+    {
+      <div class="col-md-6 col-lg-4"><div class="card card-soft h-100 p-3"><div class="d-flex justify-content-between"><h6 class="mb-1">@m.Name</h6>
+        <span class="badge @(m.Quantity > 0 ? "text-bg-success" : "text-bg-danger")">@(m.Quantity > 0 ? "Available" : "Out of stock")</span></div>
+        <p class="text-muted small mb-0">@m.Description</p></div></div>
+    }</div></div>
+    <div class="tab-pane fade" id="tabVacc"><div class="row g-3">
+    @foreach (var v in SampleData.Vaccines)
+    {
+      <div class="col-md-6 col-lg-4"><div class="card card-soft h-100 p-3"><div class="d-flex justify-content-between"><h6 class="mb-1">@v.Name</h6>
+        <span class="badge @(v.Quantity > 0 ? "text-bg-success" : "text-bg-danger")">@(v.Quantity > 0 ? "Available" : "Out of stock")</span></div>
+        <p class="text-muted small mb-0">@v.Description</p></div></div>
+    }</div></div>
+  </div>
+</div></section>

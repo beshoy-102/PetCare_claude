@@ -1,0 +1,6 @@
+@{ ViewData["Title"] = "Check-in & Appointment Status"; var today = SampleData.Appointments.Where(a => a.DateTime.Date == DateTime.Today).OrderBy(a => a.DateTime).ToList(); }
+<h3 class="page-title">Check-in &amp; Appointment Status</h3><p class="text-muted">Record arrivals and update progress for today's appointments</p>
+<div class="table-card"><table class="table align-middle"><thead><tr><th>Time</th><th>Pet</th><th>Owner</th><th>Vet</th><th>Status</th><th>Update status</th></tr></thead><tbody>
+@foreach (var a in today){<tr><td>@a.DateTime.ToString("hh:mm tt")</td><td>@SampleData.PetById(a.PetId).Name</td><td>@SampleData.OwnerName(a.OwnerId)</td><td>@SampleData.StaffName(a.StaffId)</td><td><span class="badge @Ui.Badge(a.Status)">@a.Status</span></td>
+ <td class="text-nowrap"><button class="btn btn-sm btn-info text-white" data-demo-click="Checked in (demo)"><i class="bi bi-box-arrow-in-right"></i> Check-in</button>
+ <button class="btn btn-sm btn-outline-secondary" data-demo-click="Marked in progress (demo)">In progress</button> <button class="btn btn-sm btn-success" data-demo-click="Marked completed (demo)">Complete</button></td></tr>}</tbody></table></div>

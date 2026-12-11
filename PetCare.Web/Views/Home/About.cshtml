@@ -1,0 +1,20 @@
+@{ ViewData["Title"] = "About Us"; }
+<div class="page-banner"><div class="container"><h1 class="fw-bold">About PetCare</h1><p class="mb-0">A modern clinic that treats every pet like family.</p></div></div>
+<section class="section"><div class="container"><div class="row g-4">
+  <div class="col-lg-7">
+    <h3>Who we are</h3>
+    <p>PetCare is a veterinary clinic and pet-community platform. We combine professional medical care with digital tools so owners can manage appointments, medical history and vaccinations online, and help reunite lost pets with their families.</p>
+    <div class="row g-3 mt-2">
+      <div class="col-md-6"><div class="card card-soft p-3 h-100"><h5 class="text-pc"><i class="bi bi-bullseye"></i> Our Mission</h5><p class="mb-0 text-muted">To provide accessible, compassionate and high-quality veterinary care and to build a safer community for pets.</p></div></div>
+      <div class="col-md-6"><div class="card card-soft p-3 h-100"><h5 class="text-pc"><i class="bi bi-eye"></i> Our Vision</h5><p class="mb-0 text-muted">A city where every pet has a healthy life, complete records and a way back home.</p></div></div>
+    </div>
+  </div>
+  <div class="col-lg-5"><div class="card card-soft p-4">
+    <h5>Contact information</h5>
+    <p class="mb-1"><i class="bi bi-geo-alt text-pc"></i> 6th of October City, Giza, Egypt</p>
+    <p class="mb-1"><i class="bi bi-telephone text-pc"></i> 02 3855 0000</p>
+    <p class="mb-3"><i class="bi bi-envelope text-pc"></i> info@petcare.com</p>
+    <h6>Working hours</h6>
+    <table class="table table-sm mb-0">@foreach (var h in SampleData.ClinicHours){<tr><td>@h.Day</td><td class="text-end">@h.Hours</td></tr>}</table>
+  </div></div>
+</div></div></section>

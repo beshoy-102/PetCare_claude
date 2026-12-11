@@ -1,0 +1,13 @@
+@model int
+@{ ViewData["Title"] = "Vaccination Records"; var pets = SampleData.Pets.Where(p => p.OwnerId == SampleData.CurrentOwnerId).ToList();
+   var recs = SampleData.Vaccinations.Where(v => v.PetId == Model).OrderByDescending(v => v.DateGiven).ToList(); }
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h3 class="page-title">Vaccination Records</h3><p class="text-muted mb-0">History and upcoming due dates</p></div>
+  <div class="btn-group">@foreach (var x in pets){<a class="btn @(x.PetId == Model ? "btn-pc" : "btn-outline-pc")" asp-action="Vaccinations" asp-route-id="@x.PetId">@x.Emoji @x.Name</a>}</div></div>
+<div class="table-card"><table class="table align-middle"><thead><tr><th>Vaccine</th><th>Date given</th><th>Next due date</th><th>Status</th></tr></thead><tbody>
+@foreach (var v in recs)
+{
+  var overdue = v.NextDueDate != null && v.NextDueDate < DateTime.Today; var soon = v.NextDueDate != null && !overdue && v.NextDueDate <= DateTime.Today.AddDays(30);
+  <tr><td class="fw-semibold">@SampleData.Vaccines.First(x => x.VaccineId == v.VaccineId).Name</td><td>@Ui.Fmt(v.DateGiven)</td><td>@(v.NextDueDate == null ? "-" : Ui.Fmt(v.NextDueDate.Value))</td>
+    <td><span class="badge @(overdue ? "text-bg-danger" : soon ? "text-bg-warning" : "text-bg-success")">@(overdue ? "Overdue" : soon ? "Due soon" : "Up to date")</span></td></tr>
+}
+@if (!recs.Any()){<tr><td colspan="4" class="text-center text-muted py-4">No vaccination records.</td></tr>}</tbody></table></div>

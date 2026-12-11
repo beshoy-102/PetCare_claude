@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Clinic Services & Working Hours"; }
+<h3 class="page-title">Clinic Services &amp; Working Hours</h3><p class="text-muted">Content shown on the public website</p>
+<div class="alert alert-info small"><i class="bi bi-info-circle"></i> Services and clinic hours are currently static website content (no dedicated table in the schema). To be reviewed before Part 2.</div>
+<div class="row g-4"><div class="col-lg-7"><div class="table-card"><div class="p-3 d-flex justify-content-between"><h5 class="mb-0">Services</h5><button class="btn btn-sm btn-pc" data-demo-click="Add service (demo)"><i class="bi bi-plus"></i> Add</button></div>
+<table class="table align-middle"><thead><tr><th>Service</th><th>Description</th><th>Price</th><th></th></tr></thead><tbody>
+@foreach (var s in SampleData.Services){<tr><td><i class="bi @s.Icon text-pc"></i> @s.Name</td><td class="small">@s.Description</td><td>@s.Price</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary" data-demo-click="Edit service (demo)">Edit</button></td></tr>}</tbody></table></div></div>
+<div class="col-lg-5"><div class="card card-soft p-4"><h5>Working hours</h5><form data-demo="Working hours saved (demo)">
+@foreach (var h in SampleData.ClinicHours){<div class="row g-2 mb-2 align-items-center"><div class="col-4">@h.Day</div><div class="col-8"><input class="form-control form-control-sm" value="@h.Hours" /></div></div>}<button class="btn btn-pc mt-2">Save hours</button></form></div></div></div>

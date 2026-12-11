@@ -1,0 +1,23 @@
+@{ ViewData["Title"] = "My Lost & Found Reports"; var mine = SampleData.Reports.Where(r => r.UserId == SampleData.CurrentOwnerId).OrderByDescending(r => r.ReportDate).ToList(); }
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h3 class="page-title">My Lost &amp; Found Reports</h3><p class="text-muted mb-0">Track your reports and potential matches</p></div>
+  <button class="btn btn-pc" data-bs-toggle="modal" data-bs-target="#newRep"><i class="bi bi-plus-lg"></i> New Report</button></div>
+@foreach (var r in mine)
+{
+  var loc = SampleData.LocationById(r.LocationId);
+  var ms = SampleData.Matches.Where(m => m.LostReportId == r.ReportId || m.FoundReportId == r.ReportId).ToList();
+  <div class="card card-soft p-4 mb-3"><div class="d-flex justify-content-between flex-wrap"><div><span class="badge @Ui.Badge(r.ReportType)">@r.ReportType</span> <span class="badge @Ui.Badge(r.Status)">@r.Status</span><h5 class="mt-2 mb-1">Report #@r.ReportId - @r.Species @(r.PetName != "Unknown" ? "(" + r.PetName + ")" : "")</h5></div><small class="text-muted">@Ui.Fmt(r.ReportDate)</small></div>
+    <p class="mb-1">@r.Description</p><small class="text-muted"><i class="bi bi-geo-alt"></i> @loc.Name - @loc.Address</small>
+    @if (ms.Any()){<hr /><h6>Potential matches</h6>
+      @foreach (var m in ms){ var other = SampleData.ReportById(m.LostReportId == r.ReportId ? m.FoundReportId : m.LostReportId);
+        <div class="d-flex align-items-center gap-3 mb-2"><div style="width:160px"><div class="match-bar"><div style="width:@(m.MatchScore)%"></div></div><small>@m.MatchScore% match</small></div>
+        <div class="flex-grow-1 small">@other.ReportType report #@other.ReportId: @other.Description</div><span class="badge @Ui.Badge(m.Status)">@m.Status</span></div>}}</div>
+}
+<div class="modal fade" id="newRep" tabindex="-1"><div class="modal-dialog"><form class="modal-content" data-demo="Report submitted (demo)">
+  <div class="modal-header"><h5 class="modal-title">Submit a report</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-3">
+    <div class="col-md-6"><label class="form-label">Type</label><select class="form-select"><option>Lost</option><option>Found</option></select></div>
+    <div class="col-md-6"><label class="form-label">Species</label><select class="form-select"><option>Dog</option><option>Cat</option><option>Bird</option><option>Rabbit</option></select></div>
+    <div class="col-12"><label class="form-label">Location</label><select class="form-select">@foreach (var l in SampleData.Locations){<option>@l.Name</option>}</select></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" rows="3"></textarea></div>
+    <div class="col-12"><label class="form-label">Photo</label><input type="file" class="form-control" /></div></div>
+  <div class="modal-footer"><button class="btn btn-pc" data-bs-dismiss="modal">Submit</button></div></form></div></div>

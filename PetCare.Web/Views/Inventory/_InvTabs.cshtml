@@ -1,0 +1,5 @@
+@{ var act = ViewContext.RouteData.Values["action"]?.ToString(); }
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link @(act == "Medications" ? "active" : "")" asp-action="Medications"><i class="bi bi-capsule"></i> Medications</a></li>
+  <li class="nav-item"><a class="nav-link @(act == "Vaccines" ? "active" : "")" asp-action="Vaccines"><i class="bi bi-eyedropper"></i> Vaccines</a></li>
+</ul>

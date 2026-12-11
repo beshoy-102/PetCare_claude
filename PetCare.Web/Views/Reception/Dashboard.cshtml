@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Receptionist Dashboard"; var today = SampleData.Appointments.Where(a => a.DateTime.Date == DateTime.Today).OrderBy(a => a.DateTime).ToList();
+   var pending = SampleData.Appointments.Where(a => a.Status == "Pending").OrderBy(a => a.DateTime).ToList(); }
+<h3 class="page-title">Front Desk</h3><p class="text-muted">@DateTime.Today.ToString("dddd, dd MMMM yyyy")</p>
+<div class="row g-3 mb-4">
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@today.Count</div><small class="text-muted">Today's appointments</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num text-warning">@pending.Count</div><small class="text-muted">Pending requests</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num text-danger">@pending.Count(a => a.Type == "Emergency")</div><small class="text-muted">Emergency requests</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num text-info">@today.Count(a => a.Status == "Checked-in")</div><small class="text-muted">Checked-in now</small></div></div></div>
+<div class="row g-4"><div class="col-lg-7"><div class="table-card"><div class="p-3 d-flex justify-content-between"><h5 class="mb-0">Today's schedule</h5><a asp-action="CheckIn">Check-in</a></div><table class="table align-middle"><thead><tr><th>Time</th><th>Pet / Owner</th><th>Vet</th><th>Status</th></tr></thead><tbody>
+@foreach (var a in today){<tr><td>@a.DateTime.ToString("hh:mm tt")</td><td>@SampleData.PetById(a.PetId).Name <small class="text-muted">/ @SampleData.OwnerName(a.OwnerId)</small></td><td>@SampleData.StaffName(a.StaffId)</td><td><span class="badge @Ui.Badge(a.Status)">@a.Status</span></td></tr>}</tbody></table></div></div>
+<div class="col-lg-5"><div class="card card-soft p-3"><h5>Pending actions</h5>
+@foreach (var a in pending){<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div><span class="badge @(a.Type == "Emergency" ? "text-bg-danger" : "text-bg-secondary")">@a.Type</span> <strong>@SampleData.PetById(a.PetId).Name</strong><div class="small text-muted">@Ui.FmtT(a.DateTime)</div></div>
+  <button class="btn btn-sm btn-pc" data-demo-click="Appointment confirmed (demo)">Confirm</button></div>}</div></div></div>

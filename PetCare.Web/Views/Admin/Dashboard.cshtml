@@ -1,0 +1,18 @@
+@{ ViewData["Title"] = "Admin Dashboard"; var A = SampleData.Appointments; }
+<h3 class="page-title">System Overview</h3><p class="text-muted">Clinic activity at a glance</p>
+<div class="row g-3 mb-4">
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@A.Count</div><small class="text-muted">Total appointments</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.Users.Count(u => u.Role == "PetOwner")</div><small class="text-muted">Pet owners</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.StaffList.Count</div><small class="text-muted">Staff members</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.Pets.Count</div><small class="text-muted">Registered pets</small></div></div></div>
+<div class="row g-4">
+ <div class="col-lg-6"><div class="card card-soft p-4"><h5>Appointments by status</h5>
+  @foreach (var g in A.GroupBy(a => a.Status)){ var pct = g.Count() * 100 / A.Count; <div class="mb-2"><div class="d-flex justify-content-between small"><span>@g.Key</span><span>@g.Count()</span></div><div class="match-bar"><div style="width:@(pct)%"></div></div></div>}</div></div>
+ <div class="col-lg-6"><div class="card card-soft p-4"><h5>Lost &amp; Found summary</h5><div class="row text-center">
+  <div class="col"><div class="fs-2 fw-bold text-danger">@SampleData.Reports.Count(r => r.ReportType == "Lost")</div><small class="text-muted">Lost</small></div>
+  <div class="col"><div class="fs-2 fw-bold text-info">@SampleData.Reports.Count(r => r.ReportType == "Found")</div><small class="text-muted">Found</small></div>
+  <div class="col"><div class="fs-2 fw-bold text-success">@SampleData.Matches.Count(m => m.Status == "Confirmed")</div><small class="text-muted">Matches confirmed</small></div>
+  <div class="col"><div class="fs-2 fw-bold text-warning">@SampleData.Reports.Count(r => r.Status == "Open")</div><small class="text-muted">Open</small></div></div>
+  <hr /><a asp-action="LostFound" class="btn btn-outline-pc btn-sm">Moderate reports</a></div></div>
+ <div class="col-12"><div class="table-card"><div class="p-3 d-flex justify-content-between"><h5 class="mb-0">Latest appointments</h5><a asp-action="Appointments">View all</a></div><table class="table"><thead><tr><th>Date</th><th>Pet</th><th>Vet</th><th>Type</th><th>Status</th></tr></thead><tbody>
+  @foreach (var a in A.OrderByDescending(a => a.DateTime).Take(5)){<tr><td>@Ui.FmtT(a.DateTime)</td><td>@SampleData.PetById(a.PetId).Name</td><td>@SampleData.StaffName(a.StaffId)</td><td>@a.Type</td><td><span class="badge @Ui.Badge(a.Status)">@a.Status</span></td></tr>}</tbody></table></div></div></div>

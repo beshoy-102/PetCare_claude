@@ -1,0 +1,22 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+**/bin/
+**/obj/
+
+# IDE and cache
+.idea/
+*.cache
+*.log
+
+# Test results
+TestResults/
+
+# Operating system
+.DS_Store
+Thumbs.db

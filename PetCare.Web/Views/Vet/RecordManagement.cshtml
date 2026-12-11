@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Medical Record Management"; var mine = SampleData.Records.Where(r => r.StaffId == SampleData.CurrentVetStaffId).OrderByDescending(r => r.RecordDate).ToList(); }
+<h3 class="page-title">Medical Record Management</h3><p class="text-muted">Create or update examination records</p>
+<div class="row g-4"><div class="col-lg-5"><div class="card card-soft p-4"><h5>New / Edit record</h5>
+<form data-demo="Medical record saved (demo)"><div class="row g-3">
+ <div class="col-12"><label class="form-label">Pet</label><select class="form-select">@foreach (var p in SampleData.Pets){<option>@p.Name (@p.Species) - @SampleData.OwnerName(p.OwnerId)</option>}</select></div>
+ <div class="col-12"><label class="form-label">Related appointment (optional)</label><select class="form-select"><option>None</option>@foreach (var a in SampleData.Appointments.Where(a => a.StaffId == SampleData.CurrentVetStaffId && a.Status != "Cancelled")){<option>@Ui.FmtT(a.DateTime) - @SampleData.PetById(a.PetId).Name</option>}</select></div>
+ <div class="col-12"><label class="form-label">Diagnosis</label><input class="form-control" /></div>
+ <div class="col-12"><label class="form-label">Examination results</label><textarea class="form-control" rows="4"></textarea></div>
+ <div class="col-12"><label class="form-label">Record date</label><input type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" /></div></div>
+ <button class="btn btn-pc mt-3">Save Record</button></form></div></div>
+<div class="col-lg-7"><div class="table-card"><div class="p-3"><h5 class="mb-0">Records I created</h5></div><table class="table align-middle"><thead><tr><th>Date</th><th>Pet</th><th>Diagnosis</th><th></th></tr></thead><tbody>
+@foreach (var r in mine){<tr><td>@Ui.Fmt(r.RecordDate)</td><td>@SampleData.PetById(r.PetId).Name</td><td>@r.Diagnosis</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-secondary" data-demo-click="Record loaded into the form (demo)">Edit</button> <a class="btn btn-sm btn-outline-pc" asp-action="Treatments">Treatments</a></td></tr>}</tbody></table></div></div></div>

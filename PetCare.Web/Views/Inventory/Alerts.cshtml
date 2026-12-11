@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Low Stock & Expiry Alerts"; var today = DateTime.Today; }
+<h3 class="page-title">Low Stock &amp; Expiry Alerts</h3><p class="text-muted">Items that need attention (low-stock limit: @SampleData.LowStockLimit units)</p>
+<div class="row g-4"><div class="col-lg-6"><h5 class="text-danger"><i class="bi bi-calendar-x"></i> Expired / near expiry</h5>
+@foreach (var m in SampleData.Medications.Where(m => m.ExpiryDate <= today.AddDays(30)).OrderBy(m => m.ExpiryDate)){ var exp = m.ExpiryDate < today;
+ <div class="alert @(exp ? "alert-danger" : "alert-warning") d-flex justify-content-between align-items-center"><div><strong>@m.Name</strong><div class="small">@(exp ? "Expired " + (today - m.ExpiryDate).Days + " days ago" : "Expires in " + (m.ExpiryDate - today).Days + " days") (@m.ExpiryDate.ToString("dd MMM yyyy")) • Qty @m.Quantity</div></div>
+ <button class="btn btn-sm btn-outline-dark" data-demo-click="Marked for disposal (demo)">@(exp ? "Dispose" : "Review")</button></div>}</div>
+<div class="col-lg-6"><h5 class="text-warning"><i class="bi bi-box-seam"></i> Low stock</h5>
+@foreach (var m in SampleData.Medications.Where(m => m.Quantity <= SampleData.LowStockLimit)){<div class="alert alert-warning d-flex justify-content-between align-items-center"><div><strong>@m.Name</strong> <span class="badge text-bg-secondary">Medication</span><div class="small">Only @m.Quantity left</div></div><button class="btn btn-sm btn-outline-dark" data-demo-click="Reorder request created (demo)">Reorder</button></div>}
+@foreach (var v in SampleData.Vaccines.Where(v => v.Quantity <= SampleData.LowStockLimit)){<div class="alert alert-warning d-flex justify-content-between align-items-center"><div><strong>@v.Name</strong> <span class="badge text-bg-secondary">Vaccine</span><div class="small">Only @v.Quantity left</div></div><button class="btn btn-sm btn-outline-dark" data-demo-click="Reorder request created (demo)">Reorder</button></div>}</div></div>

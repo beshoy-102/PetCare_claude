@@ -1,0 +1,15 @@
+@model int
+@{ ViewData["Title"] = "Pet Medical Profile"; var p = SampleData.PetById(Model); var o = SampleData.User(p.OwnerId);
+   var recs = SampleData.Records.Where(r => r.PetId == Model).OrderByDescending(r => r.RecordDate).ToList();
+   var vac = SampleData.Vaccinations.Where(v => v.PetId == Model).OrderByDescending(v => v.DateGiven).ToList(); }
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h3 class="page-title">Pet Medical Profile</h3><p class="text-muted mb-0">Pet information and complete medical history</p></div>
+  <select class="form-select w-auto" onchange="location.href='?id='+this.value">@foreach (var x in SampleData.Pets){<option value="@x.PetId" selected="@(x.PetId == Model)">@x.Name (@x.Species) - @SampleData.OwnerName(x.OwnerId)</option>}</select></div>
+<div class="row g-4"><div class="col-lg-4"><div class="card card-soft p-4 text-center"><div style="font-size:5rem">@p.Emoji</div><h4>@p.Name</h4><div class="text-muted">@p.Species • @p.Breed</div>
+  <hr /><div class="text-start small"><div><strong>Age:</strong> @p.Age</div><div><strong>Born:</strong> @p.BirthDate.ToString("dd MMM yyyy")</div><div><strong>Owner:</strong> @o.FullName</div><div><strong>Phone:</strong> @o.Phones.First()</div></div>
+  <div class="d-grid gap-2 mt-3"><a class="btn btn-pc" asp-action="RecordManagement">New medical record</a><a class="btn btn-outline-pc" asp-action="Vaccination">Add vaccination</a></div></div></div>
+<div class="col-lg-8"><div class="card card-soft p-4 mb-3"><h5>Medical records</h5>
+  @if (!recs.Any()){<p class="text-muted">No records.</p>}
+  @foreach (var r in recs){<div class="border-start border-3 border-success ps-3 mb-3"><div class="d-flex justify-content-between"><strong>@r.Diagnosis</strong><small class="text-muted">@Ui.Fmt(r.RecordDate)</small></div><div class="small">@r.ExamResults</div>
+     @foreach (var t in SampleData.Treatments.Where(t => t.RecordId == r.RecordId)){<span class="badge text-bg-light border me-1 mt-1">@t.Description - @t.Dosage</span>}<div class="small text-muted mt-1">By @SampleData.StaffName(r.StaffId)</div></div>}</div>
+  <div class="card card-soft p-4"><h5>Vaccination history</h5><table class="table table-sm mb-0"><thead><tr><th>Vaccine</th><th>Given</th><th>Next due</th></tr></thead><tbody>
+  @foreach (var v in vac){<tr><td>@SampleData.Vaccines.First(x => x.VaccineId == v.VaccineId).Name</td><td>@Ui.Fmt(v.DateGiven)</td><td>@(v.NextDueDate == null ? "-" : Ui.Fmt(v.NextDueDate.Value))</td></tr>}</tbody></table></div></div></div>

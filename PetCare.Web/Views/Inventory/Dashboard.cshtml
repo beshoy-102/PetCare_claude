@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Inventory Dashboard"; var lowM = SampleData.Medications.Where(m => m.Quantity <= SampleData.LowStockLimit).ToList(); var lowV = SampleData.Vaccines.Where(v => v.Quantity <= SampleData.LowStockLimit).ToList();
+   var exp = SampleData.Medications.Where(m => m.ExpiryDate <= DateTime.Today.AddDays(30)).ToList(); }
+<h3 class="page-title">Inventory Overview</h3><p class="text-muted">Medication and vaccine stock status</p>
+<div class="row g-3 mb-4">
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.Medications.Count</div><small class="text-muted">Total medications</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.Vaccines.Count</div><small class="text-muted">Total vaccines</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num text-warning">@(lowM.Count + lowV.Count)</div><small class="text-muted">Low-stock items</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num text-danger">@exp.Count</div><small class="text-muted">Expired / near expiry</small></div></div></div>
+<div class="row g-4"><div class="col-lg-6"><div class="table-card"><div class="p-3 d-flex justify-content-between"><h5 class="mb-0">Low stock</h5><a asp-action="Alerts">All alerts</a></div><table class="table"><thead><tr><th>Item</th><th>Type</th><th>Qty</th></tr></thead><tbody>
+ @foreach (var m in lowM){<tr><td>@m.Name</td><td>Medication</td><td><span class="badge text-bg-warning">@m.Quantity</span></td></tr>}@foreach (var v in lowV){<tr><td>@v.Name</td><td>Vaccine</td><td><span class="badge text-bg-warning">@v.Quantity</span></td></tr>}</tbody></table></div></div>
+ <div class="col-lg-6"><div class="table-card"><div class="p-3"><h5 class="mb-0">Recent stock updates</h5></div><table class="table"><thead><tr><th>Date</th><th>Item</th><th>Change</th></tr></thead><tbody>
+ @foreach (var l in SampleData.StockLogs.Take(5)){<tr><td>@l.Date.ToString("dd MMM")</td><td>@l.Item</td><td class="@(l.Change > 0 ? "text-success" : "text-danger") fw-semibold">@(l.Change > 0 ? "+" : "")@l.Change</td></tr>}</tbody></table></div></div></div>

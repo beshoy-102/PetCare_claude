@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Inventory Oversight"; }
+<h3 class="page-title">Inventory Oversight</h3><p class="text-muted">Supervise medication and vaccine information and stock (read-only)</p>
+<div class="row g-3 mb-3"><div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.Medications.Sum(m => m.Quantity)</div><small class="text-muted">Medication units</small></div></div>
+ <div class="col-md-3"><div class="card stat-card p-3"><div class="num">@SampleData.Vaccines.Sum(v => v.Quantity)</div><small class="text-muted">Vaccine doses</small></div></div></div>
+<ul class="nav nav-tabs mb-3"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#aMed">Medications</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#aVac">Vaccines</button></li></ul>
+<div class="tab-content"><div class="tab-pane fade show active" id="aMed"><div class="table-card"><table class="table"><thead><tr><th>Name</th><th>Quantity</th><th>Expiry</th></tr></thead><tbody>
+@foreach (var m in SampleData.Medications){<tr><td>@m.Name</td><td>@m.Quantity @if (m.Quantity <= SampleData.LowStockLimit){<span class="badge text-bg-warning">Low</span>}</td><td>@m.ExpiryDate.ToString("dd MMM yyyy") @if (m.ExpiryDate < DateTime.Today){<span class="badge text-bg-danger">Expired</span>}</td></tr>}</tbody></table></div></div>
+<div class="tab-pane fade" id="aVac"><div class="table-card"><table class="table"><thead><tr><th>Name</th><th>Description</th><th>Quantity</th></tr></thead><tbody>
+@foreach (var v in SampleData.Vaccines){<tr><td>@v.Name</td><td>@v.Description</td><td>@v.Quantity @if (v.Quantity <= SampleData.LowStockLimit){<span class="badge text-bg-warning">Low</span>}</td></tr>}</tbody></table></div></div></div>

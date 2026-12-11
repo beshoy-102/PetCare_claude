@@ -1,0 +1,53 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Act(string a) => (ctrl == "Home" && action == a) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - PetCare</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg pub-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand" asp-controller="Home" asp-action="Index">🐾 PetCare</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#pubNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="pubNav">
+      <ul class="navbar-nav me-auto ms-lg-4">
+        <li class="nav-item"><a class="nav-link @Act("Index")" asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="nav-item"><a class="nav-link @Act("About")" asp-controller="Home" asp-action="About">About Us</a></li>
+        <li class="nav-item"><a class="nav-link @Act("Services")" asp-controller="Home" asp-action="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link @Act("Team")" asp-controller="Home" asp-action="Team">Our Team</a></li>
+        <li class="nav-item"><a class="nav-link @Act("Catalog")" asp-controller="Home" asp-action="Catalog">Clinic Catalog</a></li>
+        <li class="nav-item"><a class="nav-link @Act("Research")" asp-controller="Home" asp-action="Research">Research</a></li>
+        <li class="nav-item"><a class="nav-link @Act("LostFound")" asp-controller="Home" asp-action="LostFound">Lost &amp; Found</a></li>
+      </ul>
+      <a class="btn btn-outline-pc me-2" asp-controller="Account" asp-action="Login">Login</a>
+      <a class="btn btn-pc" asp-controller="Account" asp-action="Register">Register</a>
+    </div>
+  </div>
+</nav>
+@RenderBody()
+<footer class="site-footer mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><h5 class="text-white">🐾 PetCare</h5><p class="small">Veterinary clinic management and a community Lost &amp; Found network for pets.</p></div>
+      <div class="col-md-4"><h6 class="text-white">Quick links</h6><div class="d-grid small gap-1">
+        <a asp-controller="Home" asp-action="Services">Services</a><a asp-controller="Home" asp-action="Team">Our Team</a><a asp-controller="Home" asp-action="LostFound">Lost &amp; Found</a></div></div>
+      <div class="col-md-4"><h6 class="text-white">Contact</h6><div class="small"><i class="bi bi-geo-alt"></i> 6th of October City, Giza<br /><i class="bi bi-telephone"></i> 02 3855 0000<br /><i class="bi bi-envelope"></i> info@petcare.com</div></div>
+    </div>
+    <hr class="border-secondary" /><div class="small text-center">&copy; 2026 PetCare - CSAI 202 Project</div>
+  </div>
+</footer>
+<div class="demo-toast" id="toastBox"></div>
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Our Team"; }
+<div class="page-banner"><div class="container"><h1 class="fw-bold">Our Team</h1><p class="mb-0">The people who care for your pets.</p></div></div>
+<section class="section"><div class="container"><div class="row g-4">
+@foreach (var s in SampleData.StaffList.Where(x => x.Profession == "Veterinarian" || x.StaffId <= 4))
+{
+  <div class="col-md-6 col-lg-4"><div class="card card-soft h-100 p-4 text-center">
+    <div class="avatar mb-3">@(s.Profession == "Veterinarian" ? "🩺" : s.Profession == "Receptionist" ? "🗂️" : "💊")</div>
+    <h5 class="mb-0">@s.Name</h5><div class="text-pc fw-semibold">@s.Profession</div>
+    <p class="small text-muted mt-2">@s.Bio</p>
+    <div class="mb-2">@foreach (var sp in s.Specializations){<span class="badge text-bg-light border me-1">@sp</span>}</div>
+    <hr /><div class="small text-start"><strong><i class="bi bi-clock"></i> Working schedule</strong>
+      @foreach (var d in s.Schedule){<div class="d-flex justify-content-between"><span>@d.Day</span><span class="text-muted">@d.Start - @d.End</span></div>}
+    </div></div></div>
+}
+</div></div></section>

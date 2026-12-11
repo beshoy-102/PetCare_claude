@@ -1,0 +1,49 @@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    var act = ViewContext.RouteData.Values["action"]?.ToString();
+    var items = NavMenu.For(ctrl);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - PetCare</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">🐾 PetCare</div>
+    <div class="role-chip">@NavMenu.RoleOf(ctrl) portal</div>
+    @foreach (var i in items)
+    {
+        <a class="item @(i.Action == act ? "active" : "")" asp-controller="@ctrl" asp-action="@i.Action"><i class="bi @i.Icon"></i> @i.Label</a>
+    }
+    <div class="role-chip mt-3">Account</div>
+    <a class="item" asp-controller="Home" asp-action="Index"><i class="bi bi-globe"></i> Public Website</a>
+    <a class="item" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-left"></i> Logout</a>
+  </aside>
+  <div class="dash-main">
+    <div class="topbar">
+      <button class="btn btn-light d-lg-none" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="bi bi-list"></i></button>
+      <div class="fw-semibold text-muted d-none d-lg-block">@ViewData["Title"]</div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="position-relative"><i class="bi bi-bell fs-5"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"></span></span>
+        <div class="text-end lh-sm"><div class="fw-semibold">@NavMenu.UserOf(ctrl)</div><small class="text-muted">@NavMenu.RoleOf(ctrl)</small></div>
+        <div class="avatar" style="width:40px;height:40px;font-size:1.2rem;margin:0">👤</div>
+      </div>
+    </div>
+    <main class="content">
+      @RenderBody()
+    </main>
+  </div>
+</div>
+<div class="demo-toast" id="toastBox"></div>
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

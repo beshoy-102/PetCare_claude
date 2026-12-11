@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Vaccination Management"; }
+<h3 class="page-title">Vaccination Management</h3><p class="text-muted">Record vaccinations administered to pets</p>
+<div class="row g-4"><div class="col-lg-4"><div class="card card-soft p-4"><h5>Record vaccination</h5><form data-demo="Vaccination recorded (demo)"><div class="row g-3">
+ <div class="col-12"><label class="form-label">Pet</label><select class="form-select">@foreach (var p in SampleData.Pets){<option>@p.Name (@p.Species)</option>}</select></div>
+ <div class="col-12"><label class="form-label">Vaccine</label><select class="form-select">@foreach (var v in SampleData.Vaccines){<option>@v.Name (@v.Quantity left)</option>}</select></div>
+ <div class="col-12"><label class="form-label">Date given</label><input type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" /></div>
+ <div class="col-12"><label class="form-label">Next due date</label><input type="date" class="form-control" /></div></div><button class="btn btn-pc mt-3">Save</button></form></div></div>
+<div class="col-lg-8"><div class="table-card"><div class="p-3 d-flex justify-content-between"><h5 class="mb-0">Vaccination log</h5><input class="form-control w-50" placeholder="Search..." data-filter="#vlog" /></div>
+<table class="table align-middle" id="vlog"><thead><tr><th>Pet</th><th>Vaccine</th><th>Given</th><th>Next due</th></tr></thead><tbody>
+@foreach (var v in SampleData.Vaccinations.OrderByDescending(v => v.DateGiven)){<tr><td>@SampleData.PetById(v.PetId).Name</td><td>@SampleData.Vaccines.First(x => x.VaccineId == v.VaccineId).Name</td><td>@Ui.Fmt(v.DateGiven)</td><td>@(v.NextDueDate == null ? "-" : Ui.Fmt(v.NextDueDate.Value))</td></tr>}</tbody></table></div></div></div>

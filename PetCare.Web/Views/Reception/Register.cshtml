@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Register Owner / Pet"; }
+<h3 class="page-title">Register Owner / Pet</h3><p class="text-muted">Assist a walk-in client with registration</p>
+<form data-demo="Owner and pet registered (demo)"><div class="row g-4">
+ <div class="col-lg-6"><div class="card card-soft p-4 h-100"><h5><i class="bi bi-person"></i> Owner information</h5><div class="row g-3 mt-1">
+  <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" required /></div><div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" required /></div>
+  <div class="col-12"><label class="form-label">Email</label><input type="email" class="form-control" /></div><div class="col-12"><label class="form-label">Phone</label><input class="form-control" required /></div>
+  <div class="col-12"><div class="form-check"><input type="checkbox" class="form-check-input" id="existing" /><label class="form-check-label" for="existing">Owner already registered (add pet only)</label></div></div></div></div></div>
+ <div class="col-lg-6"><div class="card card-soft p-4 h-100"><h5><i class="bi bi-heart"></i> Pet information</h5><div class="row g-3 mt-1">
+  <div class="col-12"><label class="form-label">Pet name</label><input class="form-control" required /></div>
+  <div class="col-md-6"><label class="form-label">Species</label><select class="form-select"><option>Dog</option><option>Cat</option><option>Bird</option><option>Rabbit</option><option>Other</option></select></div>
+  <div class="col-md-6"><label class="form-label">Breed</label><input class="form-control" /></div><div class="col-12"><label class="form-label">Birth date</label><input type="date" class="form-control" /></div></div></div></div></div>
+ <button class="btn btn-pc btn-lg mt-4 px-5">Register</button></form>

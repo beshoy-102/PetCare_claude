@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Pet Matches Management"; }
+<h3 class="page-title">Pet Matches Management</h3><p class="text-muted">Review potential matches between lost and found reports</p>
+<div class="table-card"><table class="table align-middle"><thead><tr><th>Match</th><th>Lost report</th><th>Found report</th><th style="width:170px">Score</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var m in SampleData.Matches){ var l = SampleData.ReportById(m.LostReportId); var f = SampleData.ReportById(m.FoundReportId);
+<tr><td>#@m.MatchId</td><td><strong>#@l.ReportId</strong> @l.Species<div class="small text-muted">@l.Description</div></td><td><strong>#@f.ReportId</strong> @f.Species<div class="small text-muted">@f.Description</div></td>
+ <td><div class="match-bar"><div style="width:@(m.MatchScore)%"></div></div><small>@m.MatchScore%</small></td><td>@Ui.Fmt(m.MatchDate)</td><td><span class="badge @Ui.Badge(m.Status)">@m.Status</span></td>
+ <td class="text-end text-nowrap"><button class="btn btn-sm btn-success" data-demo-click="Match confirmed (demo)">Confirm</button> <button class="btn btn-sm btn-outline-danger" data-demo-click="Match rejected (demo)">Reject</button></td></tr>}</tbody></table></div>

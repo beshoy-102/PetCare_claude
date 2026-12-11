@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Emergency Requests"; var em = SampleData.Appointments.Where(a => a.Type == "Emergency").OrderByDescending(a => a.DateTime).ToList(); }
+<h3 class="page-title text-danger"><i class="bi bi-exclamation-triangle"></i> Emergency Requests</h3><p class="text-muted">Review and coordinate urgent cases</p>
+<div class="row g-3">
+@foreach (var a in em){ var p = SampleData.PetById(a.PetId); var o = SampleData.User(a.OwnerId);
+ <div class="col-lg-6"><div class="card card-soft p-3 border-start border-4 border-danger"><div class="d-flex justify-content-between"><h5>@p.Emoji @p.Name <small class="text-muted">(@p.Species)</small></h5><span class="badge @Ui.Badge(a.Status)">@a.Status</span></div>
+  <p class="mb-1"><strong>Symptoms:</strong> @a.Reason</p><div class="small text-muted mb-2"><i class="bi bi-person"></i> @o.FullName • <i class="bi bi-telephone"></i> @o.Phones.First() • @Ui.FmtT(a.DateTime)</div>
+  <div class="d-flex gap-2 align-items-center"><select class="form-select form-select-sm w-auto">@foreach (var s in SampleData.StaffList.Where(s => s.Profession == "Veterinarian" && SampleData.User(s.UserId).Active)){<option selected="@(s.StaffId == a.StaffId)">@s.Name</option>}</select>
+   <button class="btn btn-sm btn-danger" data-demo-click="Veterinarian assigned & request accepted (demo)">Accept &amp; assign</button><button class="btn btn-sm btn-outline-secondary" data-demo-click="Owner contacted (demo)">Call owner</button></div></div></div>}
+</div>

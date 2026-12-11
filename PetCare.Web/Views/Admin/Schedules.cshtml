@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Staff Schedule Management"; var days = new[] { "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" }; }
+<h3 class="page-title">Staff Schedule Management</h3><p class="text-muted">Organize working days and hours for each staff member</p>
+<div class="row g-4"><div class="col-lg-4"><div class="card card-soft p-4"><h5>Add / update schedule</h5><form data-demo="Schedule saved (demo)"><div class="row g-3">
+ <div class="col-12"><label class="form-label">Staff member</label><select class="form-select">@foreach (var s in SampleData.StaffList){<option>@s.Name</option>}</select></div>
+ <div class="col-12"><label class="form-label">Day of week</label><select class="form-select">@foreach (var d in days){<option>@d</option>}</select></div>
+ <div class="col-6"><label class="form-label">Start</label><input type="time" class="form-control" value="09:00" /></div><div class="col-6"><label class="form-label">End</label><input type="time" class="form-control" value="17:00" /></div></div><button class="btn btn-pc mt-3">Save schedule</button></form></div></div>
+<div class="col-lg-8"><div class="table-card"><table class="table align-middle"><thead><tr><th>Staff</th><th>Day</th><th>Start</th><th>End</th><th></th></tr></thead><tbody>
+@foreach (var s in SampleData.StaffList){ foreach (var d in s.Schedule){<tr><td>@s.Name</td><td>@d.Day</td><td>@d.Start</td><td>@d.End</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary" data-demo-click="Edit schedule (demo)">Edit</button> <button class="btn btn-sm btn-outline-danger" data-demo-click="Schedule removed (demo)" data-remove-row><i class="bi bi-trash"></i></button></td></tr>}}</tbody></table></div></div></div>

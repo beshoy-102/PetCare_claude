@@ -1,0 +1,17 @@
+@{ ViewData["Title"] = "Reports & Statistics"; var A = SampleData.Appointments; }
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h3 class="page-title">Reports &amp; Statistics</h3><p class="text-muted mb-0">Summaries of clinic activity</p></div><button class="btn btn-outline-pc" data-demo-click="Report exported (demo)"><i class="bi bi-download"></i> Export</button></div>
+<div class="row g-4">
+ <div class="col-lg-6"><div class="card card-soft p-4"><h5>Appointments by veterinarian</h5>
+ @foreach (var g in A.GroupBy(a => a.StaffId)){ <div class="mb-2"><div class="d-flex justify-content-between small"><span>@SampleData.StaffName(g.Key)</span><span>@g.Count()</span></div><div class="match-bar"><div style="width:@(g.Count() * 100 / A.Count)%"></div></div></div>}</div></div>
+ <div class="col-lg-6"><div class="card card-soft p-4"><h5>Appointments by type &amp; status</h5><table class="table table-sm mb-0"><thead><tr><th>Status</th><th>Regular</th><th>Emergency</th></tr></thead><tbody>
+ @foreach (var st in new[] { "Pending", "Confirmed", "Checked-in", "Completed", "Cancelled" }){<tr><td>@st</td><td>@A.Count(a => a.Status == st && a.Type == "Regular")</td><td>@A.Count(a => a.Status == st && a.Type == "Emergency")</td></tr>}</tbody></table></div></div>
+ <div class="col-lg-6"><div class="card card-soft p-4"><h5>Pets by species</h5>
+ @foreach (var g in SampleData.Pets.GroupBy(p => p.Species).OrderByDescending(g => g.Count())){<div class="mb-2"><div class="d-flex justify-content-between small"><span>@g.Key</span><span>@g.Count()</span></div><div class="match-bar"><div style="width:@(g.Count() * 100 / SampleData.Pets.Count)%"></div></div></div>}</div></div>
+ <div class="col-lg-6"><div class="card card-soft p-4"><h5>Lost &amp; Found statistics</h5><table class="table table-sm mb-0"><tbody>
+  <tr><td>Total reports</td><td class="text-end fw-bold">@SampleData.Reports.Count</td></tr><tr><td>Lost / Found</td><td class="text-end">@SampleData.Reports.Count(r => r.ReportType == "Lost") / @SampleData.Reports.Count(r => r.ReportType == "Found")</td></tr>
+  <tr><td>Closed or matched</td><td class="text-end">@SampleData.Reports.Count(r => r.Status == "Closed" || r.Status == "Matched")</td></tr><tr><td>Average match score</td><td class="text-end">@((int)SampleData.Matches.Average(m => m.MatchScore))%</td></tr></tbody></table></div></div>
+ <div class="col-12"><div class="card card-soft p-4"><h5>Inventory &amp; vaccination summary</h5><div class="row text-center">
+  <div class="col"><div class="fs-3 fw-bold">@SampleData.Vaccinations.Count</div><small class="text-muted">Vaccinations given</small></div>
+  <div class="col"><div class="fs-3 fw-bold text-danger">@SampleData.Vaccinations.Count(v => v.NextDueDate < DateTime.Today)</div><small class="text-muted">Overdue</small></div>
+  <div class="col"><div class="fs-3 fw-bold text-warning">@(SampleData.Medications.Count(m => m.Quantity <= SampleData.LowStockLimit) + SampleData.Vaccines.Count(v => v.Quantity <= SampleData.LowStockLimit))</div><small class="text-muted">Low-stock items</small></div>
+  <div class="col"><div class="fs-3 fw-bold">@SampleData.Records.Count</div><small class="text-muted">Medical records</small></div></div></div></div></div>
